@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Fiscal Atlas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B2B;
+    --deep-green: #0A2E1A;
+    --ivory: #F5F0E8;
+    --gold: #C9A84C;
+    --dark-gold: #8B6914;
+    --slate: #1C2B3A;
+    --muted: #8A9BAC;
+    --red: #D64045;
+    --teal: #1B7A6E;
+    --paper: #FDFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--slate);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--deep-green);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.04) 40px,
+      rgba(201,168,76,0.04) 41px
+    );
+  }
+
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 48px 40px 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-left {}
+
+  .chakra {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .chakra-inner {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 900;
+    color: var(--ivory);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .subtitle {
+    margin-top: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .header-stats {
+    display: flex;
+    gap: 32px;
+    text-align: right;
+  }
+
+  .hstat {
+    color: var(--ivory);
+  }
+
+  .hstat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+  }
+
+  .hstat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .tricolor-bar {
+    height: 5px;
+    background: linear-gradient(to right, #FF9933 33.33%, #fff 33.33% 66.66%, #138808 66.66%);
+  }
+
+  /* CONTROLS */
+  .controls {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px 40px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(28,43,58,0.1);
+  }
+
+  .search-box {
+    position: relative;
+    flex: 1;
+    min-width: 220px;
+    max-width: 360px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1.5px solid rgba(28,43,58,0.2);
+    border-radius: 4px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 0.875rem;
+    background: #fff;
+    color: var(--slate);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-box input:focus { border-color: var(--teal); }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    padding: 8px 16px;
+    border: 1.5px solid rgba(28,43,58,0.2);
+    border-radius: 4px;
+    background: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    color: var(--slate);
+    transition: all 0.2s;
+  }
+
+  .filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .filter-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  .sort-select {
+    padding: 8px 14px;
+    border: 1.5px solid rgba(28,43,58,0.2);
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--slate);
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* VIEW TOGGLE */
+  .view-toggle {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .vtbtn {
+    width: 34px;
+    height: 34px;
+    border: 1.5px solid rgba(28,43,58,0.2);
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+
+  .vtbtn.active { background: var(--slate); color: #fff; border-color: var(--slate); }
+
+  /* MAIN */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 40px 60px;
+  }
+
+  /* TABLE VIEW */
+  .table-view { display: block; }
+  .grid-view { display: none; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid rgba(28,43,58,0.1);
+    border-radius: 8px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+    background: #fff;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  thead th {
+    background: var(--deep-green);
+    color: var(--ivory);
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  thead th:hover { background: #0e3d22; }
+
+  thead th .sort-arrow {
+    margin-left: 6px;
+    opacity: 0.4;
+    font-size: 0.7rem;
+  }
+
+  thead th.sorted .sort-arrow { opacity: 1; color: var(--gold); }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(28,43,58,0.07);
+    transition: background 0.15s;
+  }
+
+  tbody tr:hover { background: rgba(27,122,110,0.04); }
+  tbody tr:last-child { border-bottom: none; }
+
+  td {
+    padding: 13px 18px;
+    vertical-align: middle;
+  }
+
+  .td-rank {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    width: 48px;
+  }
+
+  .td-state {
+    font-weight: 600;
+    color: var(--slate);
+    min-width: 160px;
+  }
+
+  .td-region {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+  }
+
+  .region-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .td-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .td-bar { min-width: 120px; }
+
+  .bar-wrap {
+    height: 6px;
+    background: rgba(28,43,58,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s ease;
+  }
+
+  .debt-ratio {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  /* ratio colors */
+  .ratio-safe { color: var(--teal); }
+  .ratio-warn { color: var(--dark-gold); }
+  .ratio-danger { color: var(--red); }
+
+  /* GRID VIEW */
+  .state-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .state-card {
+    background: #fff;
+    border: 1px solid rgba(28,43,58,0.1);
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+
+  .state-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+
+  .card-rank {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .card-state {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--slate);
+    margin-bottom: 4px;
+    padding-right: 60px;
+  }
+
+  .card-region { margin-bottom: 20px; }
+
+  .card-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .card-metric-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .card-metric-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--slate);
+  }
+
+  .card-debt-bar {
+    margin-top: 4px;
+  }
+
+  .card-debt-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .card-accent {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+  }
+
+  /* SUMMARY BANNER */
+  .summary-banner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: rgba(28,43,58,0.1);
+    border: 1px solid rgba(28,43,58,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .summary-cell {
+    background: #fff;
+    padding: 20px 24px;
+  }
+
+  .summary-cell-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+  }
+
+  .summary-cell-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--slate);
+  }
+
+  .summary-cell-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.875rem;
+    display: none;
+  }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 20px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+  }
+
+  .footnote {
+    margin-top: 40px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    border-top: 1px solid rgba(28,43,58,0.1);
+    padding-top: 20px;
+    line-height: 1.7;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  tbody tr, .state-card {
+    animation: fadeIn 0.4s ease both;
+  }
+
+  /* CHART VIEW */
+  .chart-view { display: none; }
+
+  .chart-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .chart-tab {
+    padding: 8px 20px;
+    border: 1.5px solid rgba(28,43,58,0.2);
+    border-radius: 4px;
+    background: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    color: var(--slate);
+    transition: all 0.2s;
+  }
+
+  .chart-tab:hover { border-color: var(--teal); color: var(--teal); }
+  .chart-tab.active { background: var(--deep-green); color: var(--gold); border-color: var(--deep-green); }
+
+  .chart-container {
+    background: #fff;
+    border: 1px solid rgba(28,43,58,0.1);
+    border-radius: 8px;
+    padding: 24px 20px 16px;
+    overflow-x: auto;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  }
+
+  #barChart {
+    min-width: 700px;
+    width: 100%;
+    height: 420px;
+  }
+
+  .chart-note {
+    margin-top: 10px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+
+  /* tooltip */
+  .chart-tooltip {
+    position: fixed;
+    background: var(--deep-green);
+    color: var(--ivory);
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 999;
+    line-height: 1.6;
+    white-space: nowrap;
+    border-left: 3px solid var(--gold);
+  }
+
+  @media (max-width: 768px) {
+    .header-inner { flex-direction: column; align-items: flex-start; }
+    .header-stats { align-self: stretch; justify-content: space-between; text-align: left; }
+    .controls { padding: 20px; }
+    main { padding: 20px; }
+    .view-toggle { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-left">
+      <div class="chakra"><div class="chakra-inner"></div></div>
+      <h1>Bharat <span>Fiscal Atlas</span></h1>
+      <div class="subtitle">State GDP &amp; Debt Monitor · FY 2023–24 Estimates</div>
+    </div>
+    <div class="header-stats">
+      <div class="hstat">
+        <span class="hstat-value" id="total-gsdp">₹295T</span>
+        <span class="hstat-label">Total GSDP</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-value" id="avg-ratio">28.4%</span>
+        <span class="hstat-label">Avg Debt/GSDP</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-value">28</span>
+        <span class="hstat-label">States</span>
+      </div>
+    </div>
+  </div>
+  <div class="tricolor-bar"></div>
+</header>
+
+<div class="controls">
+  <div class="search-box">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search" placeholder="Search state…" oninput="applyFilters()">
+  </div>
+  <div class="filter-group" id="region-filters">
+    <button class="filter-btn active" data-region="all" onclick="setRegion(this)">All</button>
+    <button class="filter-btn" data-region="North" onclick="setRegion(this)">North</button>
+    <button class="filter-btn" data-region="South" onclick="setRegion(this)">South</button>
+    <button class="filter-btn" data-region="East" onclick="setRegion(this)">East</button>
+    <button class="filter-btn" data-region="West" onclick="setRegion(this)">West</button>
+    <button class="filter-btn" data-region="Central" onclick="setRegion(this)">Central</button>
+    <button class="filter-btn" data-region="Northeast" onclick="setRegion(this)">Northeast</button>
+  </div>
+  <select class="sort-select" id="sort-select" onchange="applyFilters()">
+    <option value="gsdp-desc">GSDP ↓</option>
+    <option value="gsdp-asc">GSDP ↑</option>
+    <option value="percapita-desc">Per Capita ↓</option>
+    <option value="percapita-asc">Per Capita ↑</option>
+    <option value="debt-desc">Debt ↓</option>
+    <option value="debt-asc">Debt ↑</option>
+    <option value="ratio-desc">Debt/GSDP ↓</option>
+    <option value="ratio-asc">Debt/GSDP ↑</option>
+    <option value="alpha">A → Z</option>
+  </select>
+  <div class="view-toggle">
+    <button class="vtbtn active" id="tbtn" title="Table" onclick="setView('table')">☰</button>
+    <button class="vtbtn" id="gbtn" title="Grid" onclick="setView('grid')">⊞</button>
+    <button class="vtbtn" id="cbtn" title="Chart" onclick="setView('chart')">▦</button>
+  </div>
+</div>
+
+<main>
+  <div class="summary-banner">
+    <div class="summary-cell">
+      <div class="summary-cell-label">Highest GSDP</div>
+      <div class="summary-cell-value">Maharashtra</div>
+      <div class="summary-cell-sub">₹40.0 Lakh Cr</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-cell-label">Highest Per Capita GSDP</div>
+      <div class="summary-cell-value">Goa</div>
+      <div class="summary-cell-sub">₹6.45 Lakh / person</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-cell-label">Highest Debt Ratio</div>
+      <div class="summary-cell-value">Punjab</div>
+      <div class="summary-cell-sub">47.3% of GSDP</div>
+    </div>
+    <div class="summary-cell">
+      <div class="summary-cell-label">States Above 30% Debt/GSDP</div>
+      <div class="summary-cell-value" id="danger-count">—</div>
+      <div class="summary-cell-sub">FRBM threshold</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <span>Debt/GSDP:</span>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div> &lt;25% Safe</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--dark-gold)"></div> 25–35% Caution</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div> &gt;35% Stressed</div>
+    <span style="margin-left:12px">Bars:</span>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--teal)"></div> GSDP share</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--saffron)"></div> Per Capita (relative)</div>
+  </div>
+
+  <!-- TABLE VIEW -->
+  <div class="table-view" id="table-view">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th onclick="sortBy('name')">State <span class="sort-arrow">⇅</span></th>
+            <th onclick="sortBy('region')">Region <span class="sort-arrow">⇅</span></th>
+            <th onclick="sortBy('gsdp')" class="sorted">GSDP (₹ Lakh Cr) <span class="sort-arrow">↓</span></th>
+            <th onclick="sortBy('percapita')">Per Capita GSDP <span class="sort-arrow">⇅</span></th>
+            <th class="td-bar">GSDP Share</th>
+            <th onclick="sortBy('debt')">State Debt (₹ Lakh Cr) <span class="sort-arrow">⇅</span></th>
+            <th onclick="sortBy('ratio')">Debt/GSDP <span class="sort-arrow">⇅</span></th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+    <div class="empty-state" id="empty-table">No states match your filter.</div>
+  </div>
+
+  <!-- GRID VIEW -->
+  <div class="grid-view" id="grid-view">
+    <div class="state-grid" id="state-grid"></div>
+    <div class="empty-state" id="empty-grid">No states match your filter.</div>
+  </div>
+
+  <!-- CHART VIEW -->
+  <div class="chart-view" id="chart-view" style="display:none">
+    <div class="chart-tabs">
+      <button class="chart-tab active" onclick="setChartMetric('percapita', this)">Per Capita GSDP</button>
+      <button class="chart-tab" onclick="setChartMetric('gsdp', this)">Total GSDP</button>
+      <button class="chart-tab" onclick="setChartMetric('ratio', this)">Debt/GSDP %</button>
+    </div>
+    <div class="chart-container">
+      <canvas id="barChart"></canvas>
+    </div>
+    <div class="chart-note">Hover bars for details · Sorted by selected metric</div>
+  </div>
+
+  <div class="footnote">
+    * GSDP figures are estimates for FY 2023–24 at current prices. State debt includes outstanding liabilities from state government budgets.
+    Debt/GSDP ratios calculated from RBI State Finances Report and respective state budget documents.
+    Data sourced from: RBI Handbook of Statistics on Indian Economy 2023–24 · MOSPI · State Finance Commission Reports.
+    <br>† FRBM (Fiscal Responsibility and Budget Management Act) recommends state debt below 20–25% of GSDP; states with ratio &gt;35% are flagged as stressed.
+  </div>
+</main>
+
+<script>
+const STATES = [
+  { name: "Maharashtra",       region: "West",      gsdp: 40.0,  debt: 7.4,  pop: 12.48 },
+  { name: "Tamil Nadu",        region: "South",     gsdp: 27.0,  debt: 6.75, pop: 7.72  },
+  { name: "Uttar Pradesh",     region: "North",     gsdp: 25.0,  debt: 7.5,  pop: 23.5  },
+  { name: "Gujarat",           region: "West",      gsdp: 24.5,  debt: 4.0,  pop: 7.04  },
+  { name: "Karnataka",         region: "South",     gsdp: 24.0,  debt: 5.5,  pop: 6.71  },
+  { name: "West Bengal",       region: "East",      gsdp: 17.5,  debt: 5.9,  pop: 9.73  },
+  { name: "Rajasthan",         region: "North",     gsdp: 15.0,  debt: 5.1,  pop: 8.12  },
+  { name: "Andhra Pradesh",    region: "South",     gsdp: 14.5,  debt: 4.3,  pop: 5.30  },
+  { name: "Telangana",         region: "South",     gsdp: 14.0,  debt: 3.8,  pop: 3.84  },
+  { name: "Madhya Pradesh",    region: "Central",   gsdp: 13.5,  debt: 3.5,  pop: 8.53  },
+  { name: "Kerala",            region: "South",     gsdp: 12.0,  debt: 4.3,  pop: 3.50  },
+  { name: "Haryana",           region: "North",     gsdp: 11.5,  debt: 2.5,  pop: 2.85  },
+  { name: "Odisha",            region: "East",      gsdp: 9.0,   debt: 1.5,  pop: 4.62  },
+  { name: "Bihar",             region: "East",      gsdp: 8.5,   debt: 2.2,  pop: 12.80 },
+  { name: "Punjab",            region: "North",     gsdp: 8.0,   debt: 3.78, pop: 3.03  },
+  { name: "Chhattisgarh",      region: "Central",   gsdp: 5.5,   debt: 0.9,  pop: 2.96  },
+  { name: "Assam",             region: "Northeast", gsdp: 5.0,   debt: 0.95, pop: 3.53  },
+  { name: "Jharkhand",         region: "East",      gsdp: 4.8,   debt: 0.8,  pop: 3.90  },
+  { name: "Uttarakhand",       region: "North",     gsdp: 3.8,   debt: 0.8,  pop: 1.14  },
+  { name: "Himachal Pradesh",  region: "North",     gsdp: 2.4,   debt: 0.85, pop: 0.74  },
+  { name: "Goa",               region: "West",      gsdp: 1.0,   debt: 0.22, pop: 0.155 },
+  { name: "Tripura",           region: "Northeast", gsdp: 0.7,   debt: 0.22, pop: 0.40  },
+  { name: "Meghalaya",         region: "Northeast", gsdp: 0.5,   debt: 0.13, pop: 0.34  },
+  { name: "Sikkim",            region: "Northeast", gsdp: 0.42,  debt: 0.06, pop: 0.065 },
+  { name: "Arunachal Pradesh", region: "Northeast", gsdp: 0.35,  debt: 0.08, pop: 0.138 },
+  { name: "Manipur",           region: "Northeast", gsdp: 0.38,  debt: 0.11, pop: 0.29  },
+  { name: "Nagaland",          region: "Northeast", gsdp: 0.28,  debt: 0.09, pop: 0.22  },
+  { name: "Mizoram",           region: "Northeast", gsdp: 0.26,  debt: 0.09, pop: 0.115 },
+];
+
+// Pre-compute derived fields
+// pop is in Crore. percapita = (gsdp lakh cr / pop cr) * 1e5 = ₹ (in thousands)
+STATES.forEach(s => {
+  s.ratio = +(s.debt / s.gsdp * 100).toFixed(1);
+  // per capita in ₹ Lakh (i.e. gsdp in lakh cr * 1e7 / pop in cr * 1e7 = gsdp/pop in lakh)
+  s.percapita = +(s.gsdp / s.pop);  // in ₹ Lakh per person
+  if (s.ratio < 25) s.color = "#1B7A6E";
+  else if (s.ratio < 35) s.color = "#8B6914";
+  else s.color = "#D64045";
+});
+
+const maxGsdp = Math.max(...STATES.map(s => s.gsdp));
+const maxPercapita = Math.max(...STATES.map(s => s.percapita));
+let currentRegion = "all";
+let currentView = "table";
+let currentChartMetric = "percapita";
+let chartInstance = null;
+
+function getRegionColor(region) {
+  const map = {
+    North: "#3B82F6", South: "#10B981", East: "#F59E0B",
+    West: "#8B5CF6", Central: "#EF4444", Northeast: "#EC4899"
+  };
+  return map[region] || "#94A3B8";
+}
+
+function ratioClass(ratio) {
+  if (ratio < 25) return "ratio-safe";
+  if (ratio < 35) return "ratio-warn";
+  return "ratio-danger";
+}
+
+function fmt(n) { return n.toFixed(1); }
+function fmtPc(n) {
+  // n is in ₹ Lakh. Show as ₹X.XX L if >=1, else ₹XX,XXX
+  if (n >= 1) return "₹" + n.toFixed(2) + " L";
+  return "₹" + Math.round(n * 100000).toLocaleString("en-IN");
+}
+
+function filtered() {
+  let data = [...STATES];
+  const q = document.getElementById("search").value.toLowerCase();
+  if (q) data = data.filter(s => s.name.toLowerCase().includes(q));
+  if (currentRegion !== "all") data = data.filter(s => s.region === currentRegion);
+
+  const sortKey = document.getElementById("sort-select").value;
+  data.sort((a, b) => {
+    switch (sortKey) {
+      case "gsdp-desc":      return b.gsdp - a.gsdp;
+      case "gsdp-asc":       return a.gsdp - b.gsdp;
+      case "percapita-desc": return b.percapita - a.percapita;
+      case "percapita-asc":  return a.percapita - b.percapita;
+      case "debt-desc":      return b.debt - a.debt;
+      case "debt-asc":       return a.debt - b.debt;
+      case "ratio-desc":     return b.ratio - a.ratio;
+      case "ratio-asc":      return a.ratio - b.ratio;
+      case "alpha":          return a.name.localeCompare(b.name);
+      default:               return b.gsdp - a.gsdp;
+    }
+  });
+  return data;
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById("table-body");
+  tbody.innerHTML = "";
+  data.forEach((s, i) => {
+    const pct = (s.gsdp / maxGsdp * 100).toFixed(1);
+    const pcPct = (s.percapita / maxPercapita * 100).toFixed(1);
+    const rc = ratioClass(s.ratio);
+    const tr = document.createElement("tr");
+    tr.style.animationDelay = (i * 0.025) + "s";
+    tr.innerHTML = `
+      <td class="td-rank">${i + 1}</td>
+      <td class="td-state">${s.name}</td>
+      <td>
+        <span class="region-badge" style="background:${getRegionColor(s.region)}22;color:${getRegionColor(s.region)}">${s.region}</span>
+      </td>
+      <td class="td-num">₹${fmt(s.gsdp)} L Cr</td>
+      <td class="td-num percapita-cell">
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+          <span style="font-weight:600">${fmtPc(s.percapita)}</span>
+          <div class="bar-wrap" style="width:80px">
+            <div class="bar-fill" style="width:${pcPct}%;background:var(--saffron);opacity:0.8"></div>
+          </div>
+        </div>
+      </td>
+      <td class="td-bar">
+        <div class="bar-wrap">
+          <div class="bar-fill" style="width:${pct}%;background:var(--teal)"></div>
+        </div>
+      </td>
+      <td class="td-num">₹${fmt(s.debt)} L Cr</td>
+      <td class="td-num"><span class="debt-ratio ${rc}">${s.ratio}%</span></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById("empty-table").style.display = data.length === 0 ? "block" : "none";
+}
+
+function renderGrid(data) {
+  const grid = document.getElementById("state-grid");
+  grid.innerHTML = "";
+  data.forEach((s, i) => {
+    const rc = ratioClass(s.ratio);
+    const pcPct = (s.percapita / maxPercapita * 100).toFixed(1);
+    const card = document.createElement("div");
+    card.className = "state-card";
+    card.style.animationDelay = (i * 0.04) + "s";
+    card.innerHTML = `
+      <div class="card-accent" style="background:${getRegionColor(s.region)}"></div>
+      <div class="card-rank">#${i + 1}</div>
+      <div class="card-state">${s.name}</div>
+      <div class="card-region">
+        <span class="region-badge" style="background:${getRegionColor(s.region)}22;color:${getRegionColor(s.region)}">${s.region}</span>
+      </div>
+      <div class="card-metrics" style="grid-template-columns:1fr 1fr 1fr">
+        <div>
+          <div class="card-metric-label">GSDP</div>
+          <div class="card-metric-value" style="font-size:0.95rem">₹${fmt(s.gsdp)} L Cr</div>
+        </div>
+        <div>
+          <div class="card-metric-label">Per Capita</div>
+          <div class="card-metric-value" style="font-size:0.95rem;color:var(--saffron)">${fmtPc(s.percapita)}</div>
+        </div>
+        <div>
+          <div class="card-metric-label">State Debt</div>
+          <div class="card-metric-value" style="font-size:0.95rem">₹${fmt(s.debt)} L Cr</div>
+        </div>
+      </div>
+      <div style="margin-bottom:10px">
+        <div class="card-debt-label" style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:6px">
+          <span>Per Capita GSDP (relative)</span><span style="color:var(--saffron)">${pcPct}%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-fill" style="width:${pcPct}%;background:var(--saffron);opacity:0.75"></div>
+        </div>
+      </div>
+      <div class="card-debt-bar">
+        <div class="card-debt-label" style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:6px">
+          <span>Debt/GSDP</span>
+          <span class="${rc}">${s.ratio}%</span>
+        </div>
+        <div class="bar-wrap">
+          <div class="bar-fill" style="width:${Math.min(s.ratio, 60) / 60 * 100}%;background:${s.color}"></div>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  document.getElementById("empty-grid").style.display = data.length === 0 ? "block" : "none";
+}
+
+function renderChart(data) {
+  const canvas = document.getElementById("barChart");
+  const ctx = canvas.getContext("2d");
+
+  // Sort chart data by chosen metric desc
+  const sorted = [...data].sort((a, b) => b[currentChartMetric] - a[currentChartMetric]);
+
+  const labels = sorted.map(s => s.name);
+  const values = sorted.map(s => {
+    if (currentChartMetric === "percapita") return +(s.percapita).toFixed(3);
+    if (currentChartMetric === "gsdp") return s.gsdp;
+    return s.ratio;
+  });
+
+  const barColors = sorted.map(s => getRegionColor(s.region) + "CC");
+  const barBorders = sorted.map(s => getRegionColor(s.region));
+
+  // axis labels
+  const axisLabel = {
+    percapita: "Per Capita GSDP (₹ Lakh)",
+    gsdp: "GSDP (₹ Lakh Crore)",
+    ratio: "Debt/GSDP (%)"
+  }[currentChartMetric];
+
+  // manual draw
+  const W = canvas.offsetWidth || 900;
+  const H = 420;
+  canvas.width = W;
+  canvas.height = H;
+
+  const PAD_L = 72, PAD_R = 20, PAD_T = 24, PAD_B = 110;
+  const chartW = W - PAD_L - PAD_R;
+  const chartH = H - PAD_T - PAD_B;
+  const n = sorted.length;
+  const barW = Math.max(8, (chartW / n) - 4);
+  const gap = (chartW - barW * n) / (n + 1);
+
+  const maxVal = Math.max(...values) * 1.1;
+
+  ctx.clearRect(0, 0, W, H);
+
+  // grid lines
+  ctx.strokeStyle = "rgba(28,43,58,0.07)";
+  ctx.lineWidth = 1;
+  const gridCount = 5;
+  for (let i = 0; i <= gridCount; i++) {
+    const y = PAD_T + chartH - (i / gridCount) * chartH;
+    ctx.beginPath(); ctx.moveTo(PAD_L, y); ctx.lineTo(PAD_L + chartW, y); ctx.stroke();
+    // axis value
+    ctx.fillStyle = "#8A9BAC";
+    ctx.font = "10px 'IBM Plex Mono', monospace";
+    ctx.textAlign = "right";
+    const v = (maxVal * i / gridCount);
+    ctx.fillText(v.toFixed(currentChartMetric === "ratio" ? 0 : 1), PAD_L - 6, y + 4);
+  }
+
+  // tooltip div
+  let tip = document.getElementById("chart-tip");
+  if (!tip) {
+    tip = document.createElement("div");
+    tip.id = "chart-tip";
+    tip.className = "chart-tooltip";
+    document.body.appendChild(tip);
+  }
+
+  const barRects = [];
+
+  // draw bars
+  sorted.forEach((s, i) => {
+    const x = PAD_L + gap + i * (barW + gap);
+    const barH = (values[i] / maxVal) * chartH;
+    const y = PAD_T + chartH - barH;
+
+    ctx.fillStyle = barColors[i];
+    ctx.strokeStyle = barBorders[i];
+    ctx.lineWidth = 1.5;
+
+    // rounded top corners
+    const r = Math.min(4, barH / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + barW - r, y);
+    ctx.quadraticCurveTo(x + barW, y, x + barW, y + r);
+    ctx.lineTo(x + barW, y + barH);
+    ctx.lineTo(x, y + barH);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    barRects.push({ x, y, w: barW, h: barH, state: s, value: values[i] });
+
+    // label
+    ctx.save();
+    ctx.translate(x + barW / 2, PAD_T + chartH + 8);
+    ctx.rotate(-Math.PI / 3);
+    ctx.font = "10px 'IBM Plex Sans', sans-serif";
+    ctx.fillStyle = "#1C2B3A";
+    ctx.textAlign = "right";
+    ctx.fillText(s.name, 0, 0);
+    ctx.restore();
+  });
+
+  // axis label
+  ctx.save();
+  ctx.translate(14, PAD_T + chartH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.font = "10px 'IBM Plex Mono', monospace";
+  ctx.fillStyle = "#8A9BAC";
+  ctx.textAlign = "center";
+  ctx.fillText(axisLabel, 0, 0);
+  ctx.restore();
+
+  // hover
+  canvas.onmousemove = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let found = false;
+    for (const b of barRects) {
+      if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) {
+        const s = b.state;
+        tip.innerHTML = `<b>${s.name}</b><br>${axisLabel}: <b>${b.value.toFixed(currentChartMetric === "ratio" ? 1 : 2)}</b><br>GSDP: ₹${fmt(s.gsdp)} L Cr<br>Per Capita: ${fmtPc(s.percapita)}<br>Debt/GSDP: ${s.ratio}%`;
+        tip.style.left = (e.clientX + 14) + "px";
+        tip.style.top = (e.clientY - 10) + "px";
+        tip.style.opacity = "1";
+        found = true;
+        break;
+      }
+    }
+    if (!found) tip.style.opacity = "0";
+  };
+  canvas.onmouseleave = () => { tip.style.opacity = "0"; };
+}
+
+function setChartMetric(m, btn) {
+  currentChartMetric = m;
+  document.querySelectorAll(".chart-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderChart(filtered());
+}
+
+function applyFilters() {
+  const data = filtered();
+  renderTable(data);
+  renderGrid(data);
+  if (currentView === "chart") renderChart(data);
+  const danger = STATES.filter(s => s.ratio > 30).length;
+  document.getElementById("danger-count").textContent = danger;
+}
+
+function setRegion(btn) {
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  currentRegion = btn.dataset.region;
+  applyFilters();
+}
+
+function setView(v) {
+  currentView = v;
+  document.getElementById("table-view").style.display = v === "table" ? "block" : "none";
+  document.getElementById("grid-view").style.display = v === "grid" ? "block" : "none";
+  document.getElementById("chart-view").style.display = v === "chart" ? "block" : "none";
+  document.getElementById("tbtn").classList.toggle("active", v === "table");
+  document.getElementById("gbtn").classList.toggle("active", v === "grid");
+  document.getElementById("cbtn").classList.toggle("active", v === "chart");
+  if (v === "chart") setTimeout(() => renderChart(filtered()), 50);
+}
+
+function sortBy(col) {
+  const sel = document.getElementById("sort-select");
+  const map = {
+    gsdp: ["gsdp-desc", "gsdp-asc"],
+    percapita: ["percapita-desc", "percapita-asc"],
+    debt: ["debt-desc", "debt-asc"],
+    ratio: ["ratio-desc", "ratio-asc"],
+    name: ["alpha", "alpha"]
+  };
+  if (!map[col]) return;
+  sel.value = sel.value === map[col][0] ? map[col][1] : map[col][0];
+  applyFilters();
+}
+
+// init
+applyFilters();
+</script>
+</body>
+</html>
